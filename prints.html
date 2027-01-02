@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Print Selections | The Milky Microscope</title>
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #fdf8f5;
+      color: #4f5448;
+      margin: 0;
+      padding: 20px;
+    }
+    .print-box {
+      background: #fffafb;
+      border: 1.5px solid #e6c2cb;
+      border-radius: 10px;
+      max-width: 440px;
+      margin: 20px auto;
+      padding: 28px 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    h2 {
+      text-align: center;
+      color: #b56c63;
+      margin-top: 0;
+    }
+    .sub {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin: 14px 0 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border: 1px solid #d9c5ca;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #b56c63;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #9c5951;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #b56c63;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-box">
+    <h2>Submit Print Selections</h2>
+    <p class="sub">Enter the photo numbers or file names from your digital gallery so I can get your prints ordered!</p>
+
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <!-- Replace with your real Web3Forms key -->
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="PRINT SELECTION READY - The Milky Microscope">
+
+      <label for="name">Your Full Name</label>
+      <input type="text" id="name" name="Customer_Name" required placeholder="e.g., Sarah Smith">
+
+      <label for="tier">Your Package Tier</label>
+      <select id="tier" name="Package_Tier" required>
+        <option value="" disabled selected>Select your package...</option>
+        <option value="Tier 2 (Two 5x7 Prints)">Tier 2 (Two 5x7 Prints)</option>
+        <option value="Tier 3 (One 8x10 Framed + One 5x7 Loose)">Tier 3 (One 8x10 Framed + One 5x7 Loose)</option>
+        <option value="Mother's Day Tier 2 (Two 5x7 Prints)">Mother's Day Tier 2 (Two 5x7 Prints)</option>
+        <option value="Mother's Day Tier 3 (8x10 Framed + 5x7 Loose)">Mother's Day Tier 3 (8x10 Framed + 5x7 Loose)</option>
+        <option value="Baby Face Silhouette Framed">Baby Face Silhouette Framed</option>
+        <option value="Tres Leches Framed Set">Tres Leches Framed Set</option>
+      </select>
+
+      <label for="photo1">Chosen Photo #1 (or 8x10 Framed Photo)</label>
+      <input type="text" id="photo1" name="Photo_Choice_1" required placeholder="e.g., IMG_1024 or #3">
+
+      <label for="photo2">Chosen Photo #2 (or 5x7 Loose Print)</label>
+      <input type="text" id="photo2" name="Photo_Choice_2" required placeholder="e.g., IMG_1031 or #11">
+
+      <label for="notes">Extra Notes (Optional)</label>
+      <textarea id="notes" name="Print_Notes" rows="2" placeholder="Any notes on cropping or framing?"></textarea>
+
+      <button type="submit">Send My Print Picks</button>
+    </form>
+
+    <a href="https://themilkymicroscope.com" class="back-link">&larr; Back to The Milky Microscope</a>
+  </div>
+
+</body>
+</html>
